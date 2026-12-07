@@ -34,7 +34,7 @@ a{color:var(--cyan)}a:focus-visible,button:focus-visible,input:focus-visible{out
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 30px 10px;border:0;border-radius:999px;font:800 20px/1.1 "Baloo 2",sans-serif;color:var(--ink2);background:var(--lil);box-shadow:0 5px 0 #6f5fd0;text-decoration:none;cursor:pointer;transition:transform .08s,box-shadow .08s}
 .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #6f5fd0}
 .btn.pri{background:var(--cyan);box-shadow:0 5px 0 #1a9fb0;font-size:23px;padding:14px 38px 12px}.btn.pri:active{box-shadow:0 2px 0 #1a9fb0}
-.btn.yel{background:var(--yel);box-shadow:0 5px 0 #b8901a}
+.btn.sm{min-height:46px;font-size:17px;padding:10px 24px 8px;margin-top:14px}.btn .cs-ic{margin-right:8px}.btn.yel{background:var(--yel);box-shadow:0 5px 0 #b8901a}
 .note{margin:14px 0 0;font-size:15px;color:var(--mut)}
 .shots{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px;align-items:end;margin:18px 0 0}
 .shot{margin:0;border:4px solid var(--lil);border-radius:26px;overflow:hidden;background:#000;box-shadow:0 7px 0 var(--ink),0 14px 30px rgba(0,0,0,.5)}
@@ -75,7 +75,7 @@ footer a{color:var(--mut)}
   <p class="tag">pip vs. the information superhighway</p>
   <p class="lede">Pip, a small robot, crosses a motherboard. Power surges, CPU fans and sparks race down the traces. Ride the RAM sticks across the data bus and plug into the sockets at the top. Don't touch the bus.</p>
   <span class="kick">Coming to iPad and iPhone</span>
-  <div class="btns"><a class="btn pri" href="play/" data-umami-event="play_demo_clicked" data-umami-event-from="landing">Play free in your browser</a><a class="btn yel" href="#news" data-umami-event="notify_me_clicked" data-umami-event-from="landing">Tell me when it launches</a></div>
+  <div class="btns"><a class="btn pri" href="play/" data-umami-event="play_demo_clicked" data-umami-event-from="landing">Play free in your browser</a><a class="btn yel" href="#news" data-umami-event="notify_me_clicked" data-umami-event-from="landing">Tell me when it launches</a><button type="button" class="btn" data-share="landing" aria-label="Share Infobahn"><span data-ic></span>Share Infobahn</button></div>
   <p class="note">The web demo has the first two levels, in the Modern and the 1985 look. No download, no sign-up.</p>
   
 </header>
@@ -126,9 +126,10 @@ footer a{color:var(--mut)}
       <p class="s" id="nfs" role="status" aria-live="polite"></p><p class="small">Game news by email, through Kit. Unsubscribe any time. Please don't sign up if you are under 16. <a href="privacy.html">Privacy</a>.</p></div></div>
   </section>
 </main>
-<footer><img src="img/cullen-studios.png" alt="Cullen Studios" width="130" height="74"><a href="privacy.html">Privacy</a> · <a href="support.html">Support</a><br>&copy; Cullen Studios · Infobahn is an original game</footer>
-<script src="config.js"></script><script src="stack.js"></script>
+<footer><img src="img/cullen-studios.png" alt="Cullen Studios" width="130" height="74"><a href="privacy.html">Privacy</a> · <a href="support.html">Support</a><br><br><button type="button" class="btn sm" data-share="landing" aria-label="Share Infobahn"><span data-ic></span>Share Infobahn</button><br><br>&copy; Cullen Studios · Infobahn is an original game</footer>
+<script src="config.js"></script><script src="stack.js"></script><script src="share.js"></script>
 <script>(function(){var S=window.SITE||{},K=window.DemoStack;if(!K)return;K.config(S).start({visits:false});
+if(window.CSShare){CSShare.config(S);var sb=document.querySelectorAll('[data-share]');for(var q=0;q<sb.length;q++){(function(b){b.querySelector('[data-ic]').innerHTML=CSShare.icon;b.addEventListener('click',function(){CSShare.go(b.getAttribute('data-share'))})})(sb[q])}}
 var box=document.getElementById('nf');if(!K.kitOn())return;box.hidden=false;
 var f=document.getElementById('nff'),i=document.getElementById('nfe'),s=document.getElementById('nfs'),b=f.querySelector('button');
 f.addEventListener('submit',function(e){e.preventDefault();K.track('notify_me_clicked',{from:'landing'});var v=(i.value||'').trim();
